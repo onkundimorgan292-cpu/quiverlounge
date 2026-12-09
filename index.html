@@ -248,6 +248,7 @@
     }
     .tier-card.vvip .btn-tier { background: var(--gold-grad); color: #000; font-weight: 800; }
 
+    /* TIKTOK VIDEO CARDS WITH TIKTOK ICON */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -260,23 +261,74 @@
       overflow: hidden;
       border: 1px solid rgba(245, 185, 66, 0.25);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .video-wrap {
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .tiktok-preview {
       position: relative;
-      background: #0a0a0f;
-      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at top, #1b1710 0%, #0a0a0f 85%);
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 26px 18px;
+      gap: 14px;
     }
 
-    .video-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .tiktok-icon-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #000;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.3);
+    }
+
+    .tiktok-icon-circle svg {
+      width: 30px;
+      height: 30px;
+      fill: #fff;
+    }
+
+    .tiktok-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      background: var(--gold-grad);
+      color: #000;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px var(--gold-glow);
+    }
+
+    .tiktok-link-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: #000;
     }
 
     .video-info {
       padding: 16px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .video-info h4 {
@@ -426,7 +478,7 @@
         <span class="popular-tag">Royal Booth</span>
         <div>
           <div class="tier-name">VVIP Royal Booth</div>
-          <div class="tier-price">KES 50,000</div>
+          <div class="tier-price">KES 200,000</div>
           <ul class="tier-list">
             <li>Front-row private VVIP booth</li>
             <li>Premium bottle service & mixers</li>
@@ -434,13 +486,13 @@
             <li>Dedicated table hostess</li>
           </ul>
         </div>
-        <button class="btn-tier" onclick="selectPackage('VVIP', 50000)">Book VVIP — KES 50,000</button>
+        <button class="btn-tier" onclick="selectPackage('VVIP', 200000)">Book VVIP — KES 200,000</button>
       </div>
 
       <div class="tier-card">
         <div>
           <div class="tier-name">VIP Access Pass</div>
-          <div class="tier-price">KES 30,000</div>
+          <div class="tier-price">KES 100,000</div>
           <ul class="tier-list">
             <li>Elevated VIP lounge deck access</li>
             <li>Priority express VIP entry</li>
@@ -448,13 +500,13 @@
             <li>Dedicated VIP bar service</li>
           </ul>
         </div>
-        <button class="btn-tier" onclick="selectPackage('VIP', 30000)">Book VIP — KES 30,000</button>
+        <button class="btn-tier" onclick="selectPackage('VIP', 100000)">Book VIP — KES 100,000</button>
       </div>
 
       <div class="tier-card">
         <div>
           <div class="tier-name">Regular Admission</div>
-          <div class="tier-price">KES 5,000</div>
+          <div class="tier-price">KES 50,000</div>
           <ul class="tier-list">
             <li>General main floor admission</li>
             <li>Full access to live DJs & mega show</li>
@@ -462,7 +514,7 @@
             <li>Group booking options available</li>
           </ul>
         </div>
-        <button class="btn-tier" onclick="selectPackage('Regular', 5000)">Book Regular — KES 5,000</button>
+        <button class="btn-tier" onclick="selectPackage('Regular', 50000)">Book Regular — KES 50,000</button>
       </div>
     </div>
   </section>
@@ -470,35 +522,53 @@
   <section class="container" id="videos">
     <div class="section-head">
       <h2>Event Teaser & Lounge Experience</h2>
-      <p>Watch the official December 18th promo & VIP booth tour</p>
+      <p>Tap below to watch the official December 18th clips on TikTok</p>
     </div>
 
     <div class="video-grid">
-      <div class="video-card">
-        <div class="video-wrap">
-          <video controls playsinline preload="metadata">
-            <source src="videos/PASTE_FULL_VIDEO_1_FILENAME_HERE" type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
+      <!-- TIKTOK VIDEO 1 -->
+      <a class="video-card" href="https://vm.tiktok.com/ZS95bQxqVUpdm-hrRSk/" target="_blank" rel="noopener noreferrer">
+        <div class="tiktok-preview">
+          <div class="tiktok-icon-circle">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </div>
+          <h4>December 18th Mega Show Teaser</h4>
+          <span class="tiktok-link-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            Watch on TikTok
+          </span>
         </div>
         <div class="video-info">
           <h4>December 18th Mega Show Teaser</h4>
           <p>Live DJs, fireworks & VIP energy at Backyard Lounge</p>
         </div>
-      </div>
+      </a>
 
-      <div class="video-card">
-        <div class="video-wrap">
-          <video controls playsinline preload="metadata">
-            <source src="videos/PASTE_FULL_VIDEO_2_FILENAME_HERE" type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
+      <!-- TIKTOK VIDEO 2 -->
+      <a class="video-card" href="https://vm.tiktok.com/ZS95bQxqVUpdm-hrRSk/" target="_blank" rel="noopener noreferrer">
+        <div class="tiktok-preview">
+          <div class="tiktok-icon-circle">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </div>
+          <h4>VVIP Royal Booth & Bottle Service</h4>
+          <span class="tiktok-link-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            Watch on TikTok
+          </span>
         </div>
         <div class="video-info">
           <h4>VVIP Royal Booth & Bottle Service</h4>
           <p>Inside look at our luxury tables & bottle presentations</p>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -522,9 +592,9 @@
 
       <label for="tierSelect">Choose Package</label>
       <select id="tierSelect" onchange="calculateTotal()">
-        <option value="VVIP|50000">VVIP Royal Booth — KES 50,000</option>
-        <option value="VIP|30000">VIP Access Pass — KES 30,000</option>
-        <option value="Regular|5000">Regular Admission — KES 5,000</option>
+        <option value="VVIP|200000">VVIP Royal Booth — KES 200,000</option>
+        <option value="VIP|100000">VIP Access Pass — KES 100,000</option>
+        <option value="Regular|50000">Regular Admission — KES 50,000</option>
       </select>
 
       <label for="qty">Number of Tickets / Booths</label>
@@ -535,7 +605,7 @@
 
       <div class="total-summary">
         <span>Total Payable:</span>
-        <span id="totalAmount">KES 50,000</span>
+        <span id="totalAmount">KES 200,000</span>
       </div>
 
       <button class="wa-submit" onclick="bookViaWhatsApp()">Confirm via WhatsApp (0116162159)</button>
@@ -554,7 +624,7 @@
   <script>
     const photos = [
       { title: "December 18th Show Lineup", caption: "VVIP & VIP Tables Available", src: "images/1794934941608.jpg" },
-      { title: "VVIP Royal Booths", caption: "Exclusive VVIP Experience (KES 50,000)", src: "images/1794934952600.jpg" },
+      { title: "VVIP Royal Booths", caption: "Exclusive VVIP Experience (KES 200,000)", src: "images/1794934952600.jpg" },
       { title: "VIP Bottle Service", caption: "Champagne, Hennessy & Top-Shelf Spirits", src: "images/1794934955918.jpg" },
       { title: "Luxury Table & Tequila Display", caption: "VIP & VVIP Table Reservations", src: "images/1794934971582.jpg" },
       { title: "Backyard Lounge Nightlife", caption: "Unmatched Atmosphere & Energy", src: "images/1794934995016.jpg" },
